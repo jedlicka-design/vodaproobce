@@ -74,7 +74,10 @@ p{margin:0}
    Paleta: Midnight Navy, Cloud White, Electric Lime. Hlavička leží přes hero (.top--over). */
 .hero{--h-navy:#102c40;--h-white:#f7fafc;--lime:#dbff00;--silnice:clamp(120px,11vw,170px);--wrap:1320px;
   /* šířka lidí: podle šířky okna, ale ať se i s odznakem vejdou pod hlavičku */
-  --lide-w:min(48vw,700px,calc((100svh - 250px) * 1.5));
+  --lide-scale:1.04;
+  --lide-w:calc(min(48vw,700px,calc((100svh - 250px) * 1.5)) * var(--lide-scale));
+  /* přechod pozadí: kde končí plná navy, délka přechodu, krytí fotky dole */
+  --sh-a:42%;--sh-len:28%;--sh-min:.35;
   position:relative;overflow:hidden;background:var(--h-navy);color:var(--h-white);
   display:flex;flex-direction:column;min-height:max(calc(var(--lide-w) / 1.5 + 220px),min(calc(100svh - 40px),840px))}
 .hero__content{flex:1;width:100%;position:relative;z-index:3;padding-top:calc(76px + clamp(56px,6.5vw,104px));padding-bottom:clamp(180px,15vw,240px);
@@ -86,7 +89,8 @@ p{margin:0}
 .hero__canvas picture,.hero__canvas img,.hero__canvas svg{display:block;width:100%;height:100%;max-width:none}
 .hero__canvas img{object-fit:cover}
 .hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,
-  var(--h-navy) 0%,var(--h-navy) 50%,rgba(16,44,64,.8) 58%,rgba(16,44,64,.45) 72%,rgba(16,44,64,.3) 86%,rgba(16,44,64,.5) 100%)}
+  var(--h-navy) 0%,var(--h-navy) var(--sh-a),rgba(16,44,64,.8) calc(var(--sh-a) + var(--sh-len) * .36),
+  rgba(16,44,64,.45) calc(var(--sh-a) + var(--sh-len)),rgba(16,44,64,var(--sh-min)) calc(var(--sh-a) + var(--sh-len) + 14%),rgba(16,44,64,.5) 100%)}
 .hero h1{color:var(--h-white);font:800 clamp(48px,6.6vw,96px)/1 var(--sans);letter-spacing:-.035em}
 .hero h1 span{white-space:nowrap}
 .hero h1,.hero__sub{text-box:trim-start cap alphabetic}
@@ -124,7 +128,7 @@ p{margin:0}
 .vykres .cara{fill:none;stroke:var(--cara);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 .vykres .cara--osa{stroke-opacity:.7;stroke-dasharray:18 5 3 5}
 .vykres .cara--skryta{stroke-opacity:.7;stroke-dasharray:4 4}
-.vykres .cara--slaba,.vykres .cara--kota{stroke-opacity:.75}
+.vykres .cara--slaba{stroke-opacity:.75}
 .vykres .bod{fill:var(--cara)}
 .popisek__voditko{fill:none;stroke:var(--h-white);stroke-width:1;stroke-opacity:.9;vector-effect:non-scaling-stroke}
 .popisek__bod{fill:var(--h-white)}

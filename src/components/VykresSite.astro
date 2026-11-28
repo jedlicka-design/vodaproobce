@@ -50,10 +50,6 @@ const pripojky = domy.map(([x, y]) => {
   };
 });
 
-// Kóta hloubky u šachty 1060.
-const kx = 1060;
-const kota = `M${kx} ${roadY(kx)} H${kx - 50} M${kx} ${pipeY(kx)} H${kx - 50} M${kx - 42} ${roadY(kx)} V${pipeY(kx)}`
-  + ` M${kx - 46} ${roadY(kx) + 8} l4 -8 l4 8 M${kx - 46} ${pipeY(kx) - 8} l4 8 l4 -8`;
 
 // Popisky ve štítcích: bod na prvku (ax, ay) → vodítko → štítek (lx, ly).
 // Desktop: lidé stojí vpravo, popisky jsou v levé části vesnice. Mobil: lidé vlevo, popisky vpravo.
@@ -103,9 +99,6 @@ const popisky = ([
   <!-- výusť -->
   <path class="cara" d="M1604 388 l20 4 v26 l-20 -4z" />
   <path class="cara" d="M1626 400 q12 2 16 9" />
-
-  <!-- kóta hloubky -->
-  <path class="cara cara--kota" d={kota} />
 
   <!-- popisky ve štítcích -->
   {popisky.map((i) => (

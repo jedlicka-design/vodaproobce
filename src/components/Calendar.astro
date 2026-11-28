@@ -9,7 +9,7 @@ import kanal from '../assets/kalendar-vika.webp';  // čtverec přesně kolem po
 // zima nahoře, jaro vpravo, léto dole, podzim vlevo. Leden je nahoře a rok běží po směru ručiček.
 // Úhel θ (stupně) se měří od 12 hodin po směru ručiček; měsíc m (0 = leden) začíná na θ = m * 30.
 // Rozsahy období jsou orientační (podle názvu období); přesné termíny jsou v PDF.
-const C = 200, R = 124;            // R = poloměr oblouků (uvnitř vnitřního rámu víka, ať nekopírují nerovný okraj)
+const C = 200, R = 149;            // R = poloměr oblouků (vyladěno posuvníkem)
 const RF = 166;                    // poloměr fotky víka
 const bod = (theta: number, r: number) => {
   const a = (theta * Math.PI) / 180;
